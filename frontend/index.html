@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlatMatch — Explainable Flatmate Compatibility</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#landing" class="brand" aria-label="FlatMatch Home">
+        <img src="./assets/favicon.svg" alt="" width="32" height="32" />
+        <span>FlatMatch</span>
+        <span id="mock-badge" class="badge badge-mock" hidden>Mock mode</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#landing" data-nav>Home</a>
+        <a href="#profile" data-nav>Profile</a>
+        <a href="#results" data-nav>Matches</a>
+        <a href="#compare" data-nav>Compare</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-controls" hidden></div>
+        <button
+          type="button"
+          id="demo-toggle-btn"
+          class="btn btn-outline btn-sm"
+          aria-expanded="false"
+          aria-controls="demo-drawer"
+        >
+          Demo mode
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-ghost btn-sm"
+          aria-pressed="false"
+          aria-label="Toggle light and dark theme"
+        >
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="demo-drawer" class="demo-drawer" aria-hidden="true" aria-label="Demo mode controls">
+    <div class="demo-drawer-header">
+      <div>
+        <h3>Demo Mode</h3>
+        <p class="muted">Test instantly with sample Indian profiles</p>
+      </div>
+      <button type="button" id="demo-close-btn" class="btn btn-ghost btn-sm" aria-label="Close demo drawer">✕</button>
+    </div>
+
+    <div class="demo-section">
+      <button type="button" id="demo-load-samples" class="btn btn-secondary btn-full">Load sample users (25 profiles)</button>
+    </div>
+
+    <div class="demo-section">
+      <h4>Pick a demo persona</h4>
+      <div id="demo-personas-list" class="persona-list"></div>
+    </div>
+
+    <div class="demo-section demo-footer">
+      <button type="button" id="demo-reset" class="btn btn-ghost btn-full">Reset session</button>
+    </div>
+  </aside>
+
+  <main id="main-content" class="container main-content">
+    <div id="auth-banner" class="auth-banner card" hidden></div>
+    <section id="view-landing" class="view-section">
+      <div class="hero card">
+        <div class="hero-copy">
+          <span class="eyebrow">Transparent · Dealbreaker-Safe · Serverless</span>
+          <h1>Find a flatmate you’ll actually enjoy living with.</h1>
+          <p class="hero-pitch">
+            Compare sleep schedules, cleanliness, diet, work-from-home rhythms, and budgets with an explainable 0–100 score—never a mystery black box.
+          </p>
+          <div class="hero-cta">
+            <a href="#profile" class="btn btn-primary btn-lg">Find my flatmate</a>
+            <button type="button" class="btn btn-secondary btn-lg" data-open-demo>Try demo personas</button>
+          </div>
+          <p class="privacy-note">🔒 Your answers are only used to calculate matches.</p>
+        </div>
+
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-card">
+            <div class="preview-top">
+              <div>
+                <strong>Aarav &amp; Meera</strong>
+                <div class="muted">Bengaluru · Indiranagar</div>
+              </div>
+              <span class="preview-score">93/100</span>
+            </div>
+            <ul class="preview-list">
+              <li class="pos">✓ Bedtimes within 1 hour</li>
+              <li class="pos">✓ Complementary WFH &amp; office schedules</li>
+              <li class="warn">△ Discuss pet care routine upfront</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="card feature-card">
+          <div class="feature-icon" aria-hidden="true">🎯</div>
+          <h3>Smart matching</h3>
+          <p class="muted">Hard dealbreakers filter incompatible habits first, then 8 weighted categories score real day-to-day harmony.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-icon" aria-hidden="true">📊</div>
+          <h3>Explainable scores</h3>
+          <p class="muted">Every match shows top strengths, potential friction points, and a full category breakdown—zero black-box guesswork.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-icon" aria-hidden="true">🔒</div>
+          <h3>Privacy-first</h3>
+          <p class="muted">Minimal lifestyle fields only, zero ad tracking, and your answers are strictly used to compute flatmate matches.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view-section" hidden></section>
+    <section id="view-results" class="view-section" hidden></section>
+    <section id="view-compare" class="view-section" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FlatMatch · Built on AWS Serverless (Lambda, HTTP API, DynamoDB, S3 + CloudFront)</span>
+      <span>Your answers are only used to calculate matches.</span>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

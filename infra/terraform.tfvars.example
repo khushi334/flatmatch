@@ -1,0 +1,11 @@
+# Copy to infra/terraform.tfvars and adjust as needed before running terraform apply.
+region             = "ap-south-1"
+project_name       = "flatmatch"
+environment        = "dev"
+enable_auth        = true
+demo_mode          = true
+dev_mode           = true
+use_bedrock        = false
+bedrock_model_id   = "amazon.nova-micro-v1:0"
+budget_limit_usd   = "5"
+budget_alert_email = ""

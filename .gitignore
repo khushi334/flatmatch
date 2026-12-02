@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+backend/.venv/
+backend/dist/
+
+# Terraform
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+infra/tfplan
+
+# Generated deploy config (contains environment-specific API/Cognito URLs)
+frontend/config.js
+
+# OS / Editor
+.DS_Store
+Thumbs.db

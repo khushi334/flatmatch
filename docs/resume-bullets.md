@@ -1,0 +1,8 @@
+# Resume Bullet Points (Fill Metrics Honestly After Testing)
+
+Pick 3–4 bullets that best match the role you are applying for, and replace `[bracketed placeholders]` with measurements you observe after deploying and testing your stack:
+
+- **Serverless Architecture & IaC**: Architected and provisioned **FlatMatch**, a full-stack roommate compatibility platform on AWS (**Lambda Python 3.12, HTTP API Gateway, Provisioned DynamoDB, private S3 + CloudFront OAC**) using modular **Terraform** with per-function least-privilege IAM roles, 7-day log retention, and AWS Budgets guardrails, achieving **[\$0.00 / < \$X.XX]** monthly operating cost under AWS Free Tier limits.
+- **Explainable Matching Engine**: Designed a deterministic, symmetric compatibility algorithm in pure Python (zero SDK dependencies) combining **7 hard dealbreaker filters** and **8 weighted scoring categories** (including 24-hour circular sleep-time distance and Jaccard budget overlap), backed by **[42]** automated `pytest` unit/integration tests and exact parity in a standalone JavaScript Mock Mode.
+- **Cost-Controlled GenAI Integration**: Integrated **Amazon Bedrock (Converse API)** behind a Terraform feature flag (`USE_BEDROCK`) to generate natural-language match summaries for only the top 3 candidates, caching responses in DynamoDB with TTL to reduce repeat LLM invocations by **[X%]** with automatic deterministic fallback.
+- **Security & Frontend Engineering**: Built a responsive, accessible vanilla HTML/CSS/JS SPA (5-step validated wizard, animated SVG score rings, pure-SVG 8-axis radar chart, light/dark themes) with optional **Amazon Cognito JWT** authentication enforcing profile ownership and peer budget/bio redaction, achieving **[X ms]** median `/matches` API latency.
